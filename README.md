@@ -1,5 +1,8 @@
 # spec-rego: Rego in JavaScript, built to a design
 
+[![make.fun desk](https://img.shields.io/badge/make.fun-desk--spec--rego--20261211-blue)](https://make.fun/desk/spec-rego)
+[![make.fun bounty](https://img.shields.io/badge/bounty-desk--spec--rego--20261211-orange)](https://make.fun/bounty/desk-spec-rego-20261211)
+
 An open effort to write Rego, the policy language of the Open Policy Agent, again in plain JavaScript (ES modules for
 node 22, no dependencies, no I/O), one piece at a time, behaving exactly as OPA v1.23.0 does. The whole build follows
 one design, [DESIGN.md](DESIGN.md): its architecture and the contracts between modules come first, then the work cut
@@ -81,3 +84,11 @@ the hidden cases go there.
 No I/O, no clock, no randomness: `http.send`, `time.now_ns`, `rand.intn`, `uuid.*`, `net.lookup_ip_addr`,
 `opa.runtime`, `print` and `trace` have no leaf, nor do GraphQL, X.509, public-key JWT, YAML, JSON Schema, Go
 templates, `rego.parse_module` and the deprecated builtins. DESIGN.md "Out of scope" lists every one.
+
+## Implemented Leaves
+
+- **L021-not** (weight 2): Negation - `not expr`, `not { ... }`, `not (...)` with `future.keywords` support
+
+---
+
+This fork implements **L021-not** for the make.fun bounty "Rego in JavaScript desk round" (desk-spec-rego-20261211).
